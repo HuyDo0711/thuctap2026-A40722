@@ -1,0 +1,17 @@
+﻿check_name,sql_value
+fact_invoice: row count,251707.0
+fact_sales_line: row count,729639.0
+dim_date: row count,365.0
+dim_store: row count,122.0
+dim_product: row count,36113.0
+dim_customer: row count,494280.0
+Invoice net revenue,132470568621.0
+Product line amount,133926309211.0
+Sold units,765481.0
+Returned units,18100.0
+Net units,747381.0
+Sale invoices,239575.0
+Identified customers with transactions,67329.0
+Purchasing customers in 2025,67044.0
+Repeat customers in 2025,15777.0
+Identified-customer net revenue,71620539118.0

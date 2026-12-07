@@ -1,0 +1,38 @@
+﻿check_name,actual_value,expected_value,passed
+fact_invoice: row count,251707.0,251707.0,True
+fact_invoice: duplicate nonnull keys,0.0,0.0,True
+fact_invoice: missing or blank keys,0.0,0.0,True
+fact_sales_line: row count,729639.0,729639.0,True
+fact_sales_line: duplicate nonnull keys,0.0,0.0,True
+fact_sales_line: missing or blank keys,0.0,0.0,True
+dim_date: row count,365.0,365.0,True
+dim_date: duplicate nonnull keys,0.0,0.0,True
+dim_date: missing or blank keys,0.0,0.0,True
+dim_store: row count,122.0,122.0,True
+dim_store: duplicate nonnull keys,0.0,0.0,True
+dim_store: missing or blank keys,0.0,0.0,True
+dim_product: row count,36113.0,36113.0,True
+dim_product: duplicate nonnull keys,0.0,0.0,True
+dim_product: missing or blank keys,0.0,0.0,True
+dim_customer: row count,494280.0,494280.0,True
+dim_customer: duplicate nonnull keys,0.0,0.0,True
+dim_customer: missing or blank keys,0.0,0.0,True
+fact_invoice.invoice_date: unmatched dim_date,0.0,0.0,True
+fact_sales_line.invoice_date: unmatched dim_date,0.0,0.0,True
+fact_invoice.branch_code: unmatched dim_store,0.0,0.0,True
+fact_sales_line.branch_code: unmatched dim_store,0.0,0.0,True
+fact_invoice.customer_id: unmatched dim_customer,0.0,0.0,True
+fact_sales_line.customer_id: unmatched dim_customer,0.0,0.0,True
+fact_sales_line.sku_code: unmatched dim_product,0.0,0.0,True
+fact_sales_line.invoice_id: unmatched fact_invoice,0.0,0.0,True
+Invoice and line attributes: mismatched rows,0.0,0.0,True
+Invoice net revenue,132470568621.0,132470568621.0,True
+Product line amount,133926309211.0,133926309211.0,True
+Sold units,765481.0,765481.0,True
+Returned units,18100.0,18100.0,True
+Net units,747381.0,747381.0,True
+Sale invoices,239575.0,239575.0,True
+Identified customers with transactions,67329.0,67329.0,True
+Purchasing customers in 2025,67044.0,67044.0,True
+Repeat customers in 2025,15777.0,15777.0,True
+Identified-customer net revenue,71620539118.0,71620539118.0,True

@@ -302,3 +302,83 @@ group by i.gender, i.season;
 "Bé trai","Spring - Summer","28839198550.0"
 "Bé trai","Year-round","3935329091.0"
 */
+
+--Q16: Doanh thu theo size (sku.size_name) cho nhóm 01. Top (áo). Size nào bán nhiều nhất?
+select  s.size_name,
+        sum(id.total_amount::numeric) as total_sales
+from masked_data.invoice_detail as id
+left join masked_data.sku as s on id.item_code = s.sku
+left join masked_data.item as i on s.item_no = i.item
+where i.group_cat = '01. Top (áo)'
+group by s.size_name
+order by total_sales desc
+limit 1;
+/*"size_name","total_sales"
+"6Y-19-21kg","5599495739.0"
+*/
+
+
+--Q17: có bao nhiêu dòng invoice_detail có quantity < 0? Chúng thuộc loại hóa đơn nào?
+select  i.invoice_type,
+        count(*) as total_negative_quantity
+from masked_data.invoice_detail as id
+left join masked_data.invoice as i on id.invoice_id = i.invoice_id
+where id.quantity::numeric < 0
+group by i.invoice_type
+order by total_negative_quantity desc;
+
+/*"invoice_type","total_negative_quantity"
+"553","17235"
+*/
+
+--Q18: Tìm các item_code trong invoice_detail không có trong sku (LEFT JOIN … IS NULL). Có bao nhiêu mã, bao nhiêu dòng? Nhìn kỹ các mã đó — có điều gì lạ?
+
+select  id.item_code,
+        count(*) as total_row
+from masked_data.invoice_detail as id
+left join masked_data.sku as s on id.item_code = s.sku
+where s.sku is null
+group by id.item_code
+order by total_row desc;
+
+/*"item_code","total_row"
+"VCMOMY","1319"
+"","15"
+"67200425-TR-FREESIZE","1"
+"68100125-DE-27","1"
+"98300924-BA-26","1"
+*/
+
+-- Các item_code không có trong sku đều là những mã lạ, không phải mã SKU chuẩn. Một số là mã trống, một số là mã có định dạng khác với các SKU thông thường
+
+--Q19: Đếm NULL hoặc chuỗi rỗng ở các cột customer_id, sale_channel, member_level, branch_code của invoice.
+select  count(*) as total_row,
+        count(case when customer_id is null or customer_id = '' then 1 end) as null_customer_id,
+        count(case when sale_channel is null or sale_channel = '' then 1 end) as null_sale_channel,
+        count(case when member_level is null or member_level = '' then 1 end) as null_member_level,
+        count(case when branch_code is null or branch_code = '' then 1 end) as null_branch_code
+from masked_data.invoice;
+
+
+/*"total_row","null_customer_id","null_sale_channel","null_member_level","null_branch_code"
+"251945","151743","2023","151730","0"
+*/
+
+--Q20: So sánh tổng invoice_detail.total_amount với invoice.total_amount trên từng hóa đơn. Bao nhiêu hóa đơn lệch? Lệch nhiều nhất ba o nhiêu?
+
+select  i.invoice_id,
+        i.actual_amount::numeric as invoice_total_amount,
+        sum(id.total_amount::numeric) as invoice_detail_total_amount,
+        abs(i.actual_amount::numeric - sum(id.total_amount::numeric)) as difference
+from masked_data.invoice as i
+left join masked_data.invoice_detail as id on i.invoice_id = id.invoice_id
+group by i.invoice_id, i.actual_amount
+having abs(i.actual_amount::numeric - sum(id.total_amount::numeric)) > 0
+order by difference desc;
+
+/*Có 24553 hóa đơn lệch, lệch nhiều nhất là 1275000.0*/
+
+
+
+
+

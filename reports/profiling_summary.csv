@@ -1,0 +1,25 @@
+﻿table_name,column_name,source_type,analysis_type,row_count,missing_count,distinct_nonmissing_values,min_value,max_value,top_values,missing_pct
+invoice,invoice_date,text,timestamp,251945,0,250413,2025-01-01 08:58:07,2025-12-30 22:00:00,"[{'count': 14, 'value': '2025-03-15 22:00:00.000'}, {'count': 13, 'value': '2025-11-08 22:00:00.000'}, {'count': 12, 'value': '2025-11-07 22:00:00.000'}]",0.0
+invoice,actual_amount,text,numeric,251945,0,34067,-9360700.0,104066000.0,"[{'count': 6097, 'value': '399000.0'}, {'count': 4915, 'value': '299000.0'}, {'count': 3635, 'value': '269000.0'}]",0.0
+invoice,discount_amount,text,numeric,251945,0,13986,-975300.0,19289808340.0,"[{'count': 143491, 'value': '0.0'}, {'count': 3361, 'value': '53700.0'}, {'count': 1854, 'value': '30000.0'}]",0.0
+invoice,invoice_type,text,text,251945,0,4,,,"[{'count': 230042, 'value': '550'}, {'count': 12148, 'value': '553'}, {'count': 6551, 'value': '551'}]",0.0
+invoice,sale_channel,text,text,251945,2023,5,,,"[{'count': 242778, 'value': 'Tại cửa hàng'}, {'count': 6546, 'value': 'Shopee'}, {'count': 378, 'value': 'Adayroi'}]",0.8
+invoice_detail,quantity,text,numeric,730888,15,45,-24.0,2000.0,"[{'count': 678731, 'value': '1.0'}, {'count': 26965, 'value': '2.0'}, {'count': 16677, 'value': '-1.0'}]",0.0
+invoice_detail,unit_price,text,numeric,730888,15,5308,0.0,19290007340.0,"[{'count': 149036, 'value': '0.0'}, {'count': 50794, 'value': '299000.0'}, {'count': 40533, 'value': '269000.0'}]",0.0
+invoice_detail,total_amount,text,numeric,730888,0,55161,-3336000.0,6966000.0,"[{'count': 150300, 'value': '0.0'}, {'count': 26814, 'value': '299000.0'}, {'count': 22534, 'value': '269000.0'}]",0.0
+invoice_detail,line_type,text,text,730888,0,2,,,"[{'count': 730873, 'value': 'item'}, {'count': 15, 'value': 'not_take_change'}]",0.0
+sku,size_name,text,text,36109,0,112,,,"[{'count': 6844, 'value': '(blank)'}, {'count': 4180, 'value': '4Y-14-16kg'}, {'count': 3925, 'value': '6Y-19-21kg'}]",0.0
+sku,color_name,text,text,36109,0,1275,,,"[{'count': 10537, 'value': '(blank)'}, {'count': 3276, 'value': 'Trắng'}, {'count': 3270, 'value': 'Hồng'}]",0.0
+item,group_cat,text,text,15606,0,6,,,"[{'count': 4467, 'value': '01. Top (áo)'}, {'count': 3204, 'value': '03. Dress (đầm & yếm)'}, {'count': 2599, 'value': '04. Set (bộ)'}]",0.0
+item,gender,text,text,15606,0,5,,,"[{'count': 7532, 'value': 'Bé gái'}, {'count': 5078, 'value': 'Bé trai'}, {'count': 1605, 'value': 'Trẻ em'}]",0.0
+item,season,text,text,15606,0,4,,,"[{'count': 9866, 'value': 'Spring - Summer'}, {'count': 3134, 'value': 'Fall - Winter'}, {'count': 2258, 'value': 'Year-round'}]",0.0
+item,unit_price,text,numeric,15606,0,283,0,2100000,"[{'count': 5597, 'value': '0'}, {'count': 1051, 'value': '199000'}, {'count': 686, 'value': '169000'}]",0.0
+item,markdown,text,text,15606,12287,36,,,"[{'count': 635, 'value': 'DG 49K'}, {'count': 506, 'value': '0.5'}, {'count': 389, 'value': '0.7'}]",78.73
+branch,channel,text,text,121,0,6,,,"[{'count': 57, 'value': 'Retail'}, {'count': 37, 'value': 'Wholesales'}, {'count': 12, 'value': 'Event'}]",0.0
+branch,area,text,text,121,2,8,,,"[{'count': 44, 'value': 'South'}, {'count': 36, 'value': 'WS'}, {'count': 31, 'value': 'North'}]",1.65
+branch,status,text,text,121,7,4,,,"[{'count': 66, 'value': 'Com'}, {'count': 39, 'value': 'Com (closed)'}, {'count': 5, 'value': 'New'}]",5.79
+customer,birthday,text,text,495263,476803,5664,,,"[{'count': 62, 'value': '1753-01-01 00:00:00.000 +0700'}, {'count': 46, 'value': '2001-01-01 00:00:00.000 +0700'}, {'count': 22, 'value': '2020-01-01 00:00:00.000 +0700'}]",96.27
+customer,gender,text,text,495263,0,3,,,"[{'count': 285264, 'value': 'male'}, {'count': 183653, 'value': 'other'}, {'count': 26346, 'value': 'female'}]",0.0
+customer,province,text,text,495263,490806,64,,,"[{'count': 1153, 'value': 'Hồ Chí Minh'}, {'count': 1131, 'value': 'Đà Nẵng'}, {'count': 744, 'value': 'Hà Nội'}]",99.1
+customer,member_level_name,text,text,495263,4161,5,,,"[{'count': 362394, 'value': 'Thỏ Nhí'}, {'count': 95223, 'value': 'Thỏ Bạc'}, {'count': 27399, 'value': 'Thỏ Vàng'}]",0.84
+customer_points,card_name,text,text,270300,270300,0,,,,100.0

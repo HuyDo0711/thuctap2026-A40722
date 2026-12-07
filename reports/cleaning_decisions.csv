@@ -1,0 +1,24 @@
+﻿dataset,action,affected_count,reason
+invoice,Exclude invalid invoices,238,Chỉ giữ hóa đơn có is_revenue_valid = true.
+invoice,Convert dates and monetary values,251707,Chuyển kiểu các cột đã kiểm tra để tính toán.
+customer,Separate rows without customer ID,1035,Tách khỏi danh mục dùng để nối; giữ dữ liệu gốc để đối chiếu.
+customer,Remove identical copies,3,Bỏ bản sao giống hoàn toàn trong tập khách hàng sạch.
+customer,Resolve conflicting customer groups,12,"12 dòng đầu vào thuộc 6 mã khách được hợp nhất thành 6 dòng; giữ thuộc tính thống nhất, để thiếu thuộc tính xung đột và ghi tên cột xung đột."
+invoice,Flag missing branch matches,651,Giữ hóa đơn và doanh thu; để thiếu thuộc tính danh mục điểm bán.
+invoice,Flag missing customer matches,95,Giữ mã khách và giao dịch; để thiếu thuộc tính khách hàng.
+invoice,Flag missing sale channels,2021,Giữ sale_channel thiếu; lưu branch_channel riêng.
+invoice_detail,Select item lines from valid invoices,1249,Số dòng bị loại khỏi tập sản phẩm do hóa đơn không hợp lệ hoặc line_type khác item; hai điều kiện có thể chồng lấp.
+sales_line,Flag missing SKU matches,1320,Giữ dòng và thành tiền bằng LEFT JOIN.
+sales_line,Preserve and flag special SKU characters,3,Giữ mã gốc vì chuẩn hóa tạo các SKU trùng nhưng khác thuộc tính.
+sales_line,Replace blank product gender label,258,Chuyển nhãn (blank) thành thiếu. Số đếm là dòng bán hàng khớp danh mục; bảng item gốc có 227 mẫu mang nhãn này.
+invoice,Flag extreme discounts,1,Giữ số liệu nguồn; đánh dấu mức giảm giá tuyệt đối từ 1 tỷ đồng.
+sales_line,Flag extreme prices or quantities,2,Giữ số liệu nguồn; đánh dấu đơn giá từ 1 tỷ đồng hoặc số lượng tuyệt đối từ 1.000.
+invoice,Normalize blank customer IDs,0,Chuyển mã chỉ chứa khoảng trắng hoặc chuỗi rỗng thành NULL; giữ nguyên mã có nội dung.
+invoice,Normalize sale channel text,0,Bỏ khoảng trắng hai đầu; chuyển chuỗi rỗng thành NULL.
+invoice,Derive sale date and customer link status,251707,"Tạo sale_date từ thời điểm hóa đơn; tạo is_guest và phân loại guest, matched, customer_not_found. Số đếm là dòng được tạo cột."
+invoice,Derive geographic region and closure flag,251707,"Tạo geographic_region chỉ với North, South, Middle; các nhãn khác để thiếu. Tạo cờ trạng thái đóng cửa theo danh mục. Số đếm là dòng được tạo cột."
+invoice,Flag negative revenue,8199,Giữ nguyên dấu doanh thu và đánh dấu hóa đơn thực thu âm.
+invoice,Attach customer conflict information,11,Gắn cờ xung đột từ danh mục khách sạch; giữ trạng thái cờ là thiếu với khách không khớp danh mục.
+sales_line,Convert line dates and monetary quantities,729639,"Chuyển ngày giờ, quantity, unit_price, line_discount và line_revenue sang kiểu phù hợp; tạo sale_date."
+sales_line,Derive sold and returned quantities,729639,"sold_quantity = max(quantity, 0); returned_quantity = max(-quantity, 0). Giữ nguyên quantity; số đếm là dòng được tạo cột."
+sales_line,Flag missing item matches,0,Đánh dấu dòng khớp SKU nhưng không khớp item; giữ dòng và thông tin nguồn.
